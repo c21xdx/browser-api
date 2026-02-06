@@ -17,7 +17,14 @@
 截取网页截图
 
 ```bash
+# 无认证
 curl "https://your-domain/screenshot?url=https://example.com"
+
+# 有认证 (通过 Header)
+curl -H "X-API-Key: your-secret-key" "https://your-domain/screenshot?url=https://example.com"
+
+# 有认证 (通过 URL 参数)
+curl "https://your-domain/screenshot?url=https://example.com&key=your-secret-key"
 ```
 
 参数:
@@ -86,6 +93,13 @@ curl -X POST "https://your-domain/evaluate" \
   -d '{"url": "https://example.com", "script": "document.title"}'
 ```
 
+## 环境变量
+
+| 变量 | 默认值 | 说明 |
+|------|--------|------|
+| `API_KEY` | 空 | API 密钥，设置后需要认证才能调用 |
+| `PORT` | 8080 | 监听端口 |
+
 ## 本地运行
 
 ```bash
@@ -93,8 +107,11 @@ curl -X POST "https://your-domain/evaluate" \
 npm install
 npx playwright install --with-deps chromium
 
-# 启动服务
+# 启动服务（无认证）
 npm start
+
+# 启动服务（需要认证）
+API_KEY=your-secret-key npm start
 ```
 
 服务运行在 http://localhost:8080

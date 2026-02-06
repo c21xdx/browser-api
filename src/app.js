@@ -7,6 +7,34 @@ const TurndownService = require('turndown');
 const app = express();
 app.use(express.json());
 
+// API Key from environment variable (optional)
+const API_KEY = process.env.API_KEY || '';
+
+// Auth middleware
+function authMiddleware(req, res, next) {
+  // If no API_KEY configured, allow all requests
+  if (!API_KEY) {
+    return next();
+  }
+  
+  // Check API key from header or query param
+  const key = req.headers['x-api-key'] || req.query.key;
+  
+  if (key === API_KEY) {
+    return next();
+  }
+  
+  return res.status(401).json({ error: 'Unauthorized: Invalid or missing API key' });
+}
+
+// Apply auth to all routes except health check
+app.use((req, res, next) => {
+  if (req.path === '/health' || req.path === '/') {
+    return next();
+  }
+  return authMiddleware(req, res, next);
+});
+
 // Turndown for HTML to Markdown conversion
 const turndown = new TurndownService({
   headingStyle: 'atx',

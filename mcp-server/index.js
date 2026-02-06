@@ -10,6 +10,18 @@ import {
 // Browser API base URL - change this to your Leapcell deployment URL
 const BROWSER_API_URL = process.env.BROWSER_API_URL || 'https://browser-api-c21xdx8563-b6nq2wlj.leapcell.dev';
 
+// API Key for authentication (optional)
+const API_KEY = process.env.BROWSER_API_KEY || '';
+
+// Helper to add auth header
+function getHeaders() {
+  const headers = { 'Content-Type': 'application/json' };
+  if (API_KEY) {
+    headers['X-API-Key'] = API_KEY;
+  }
+  return headers;
+}
+
 // Create MCP server
 const server = new Server(
   {
@@ -131,7 +143,7 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
         if (args.height) params.append('height', args.height.toString());
         if (args.fullPage) params.append('fullPage', 'true');
         
-        const response = await fetch(`${BROWSER_API_URL}/screenshot?${params}`);
+        const response = await fetch(`${BROWSER_API_URL}/screenshot?${params}`, { headers: getHeaders() });
         result = await response.json();
         
         if (result.success) {
@@ -153,7 +165,7 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
       }
 
       case 'extract_content': {
-        const response = await fetch(`${BROWSER_API_URL}/extract?url=${encodeURIComponent(args.url)}`);
+        const response = await fetch(`${BROWSER_API_URL}/extract?url=${encodeURIComponent(args.url)}`, { headers: getHeaders() });
         result = await response.json();
         
         if (result.success) {
@@ -170,7 +182,7 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
       }
 
       case 'get_html': {
-        const response = await fetch(`${BROWSER_API_URL}/html?url=${encodeURIComponent(args.url)}`);
+        const response = await fetch(`${BROWSER_API_URL}/html?url=${encodeURIComponent(args.url)}`, { headers: getHeaders() });
         result = await response.json();
         
         if (result.success) {
@@ -191,7 +203,7 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
       }
 
       case 'get_links': {
-        const response = await fetch(`${BROWSER_API_URL}/links?url=${encodeURIComponent(args.url)}`);
+        const response = await fetch(`${BROWSER_API_URL}/links?url=${encodeURIComponent(args.url)}`, { headers: getHeaders() });
         result = await response.json();
         
         if (result.success) {
@@ -214,7 +226,7 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
       case 'evaluate_js': {
         const response = await fetch(`${BROWSER_API_URL}/evaluate`, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: getHeaders(),
           body: JSON.stringify({ url: args.url, script: args.script }),
         });
         result = await response.json();

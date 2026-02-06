@@ -22,7 +22,8 @@ npm install
       "command": "node",
       "args": ["/path/to/browser-api/mcp-server/index.js"],
       "env": {
-        "BROWSER_API_URL": "https://your-leapcell-domain.leapcell.dev"
+        "BROWSER_API_URL": "https://your-leapcell-domain.leapcell.dev",
+        "BROWSER_API_KEY": "your-secret-key"
       }
     }
   }
@@ -40,7 +41,8 @@ npm install
       "command": "node",
       "args": ["/path/to/browser-api/mcp-server/index.js"],
       "env": {
-        "BROWSER_API_URL": "https://your-leapcell-domain.leapcell.dev"
+        "BROWSER_API_URL": "https://your-leapcell-domain.leapcell.dev",
+        "BROWSER_API_KEY": "your-secret-key"
       }
     }
   }
@@ -51,7 +53,8 @@ npm install
 
 | 变量 | 默认值 | 说明 |
 |------|--------|------|
-| `BROWSER_API_URL` | `http://localhost:8081` | Browser API 服务地址 |
+| `BROWSER_API_URL` | Leapcell 部署地址 | Browser API 服务地址 |
+| `BROWSER_API_KEY` | 空 | API 密钥，如果服务端设置了则必须配置 |
 
 ## 可用工具
 
