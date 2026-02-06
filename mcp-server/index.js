@@ -8,7 +8,7 @@ import {
 } from '@modelcontextprotocol/sdk/types.js';
 
 // Browser API base URL - change this to your Leapcell deployment URL
-const BROWSER_API_URL = process.env.BROWSER_API_URL || 'http://localhost:8081';
+const BROWSER_API_URL = process.env.BROWSER_API_URL || 'https://browser-api-c21xdx8563-b6nq2wlj.leapcell.dev';
 
 // Create MCP server
 const server = new Server(
