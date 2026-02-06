@@ -1,0 +1,5 @@
+runtime: nodejs
+startCommand: npm start
+buildCommand: npm install && npx playwright install --with-deps chromium
+port: 8080
+memory: 1024mb
